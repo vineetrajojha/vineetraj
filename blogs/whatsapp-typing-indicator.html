@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How "Typing…" shows up instantly in WhatsApp? - Vineet Raj</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="">
+    <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Newsreader', serif;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-800 antialiased">
+    <!-- Navbar -->
+    <header class="w-full border-b border-gray-200">
+        <div class="max-w-3xl mx-auto flex justify-between items-center py-4 px-4">
+            <a href="../index.html"
+                class="text-gray-600 text-sm flex items-center space-x-2 cursor-pointer hover:text-gray-900 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                <span>Back to Home</span>
+            </a>
+            <div class="flex items-center space-x-5 text-gray-600">
+                <a href="https://www.twitter.com/vineetcres" class="hover:text-black" target="_blank">
+                    <i class="hgi hgi-stroke hgi-twitter"></i>
+                </a>
+                <a href="https://www.github.com/vineetrajojha" class="hover:text-black" target="_blank">
+                    <i class="hgi hgi-stroke hgi-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/vineetcres" class="hover:text-black" target="_blank">
+                    <i class="hgi hgi-stroke hgi-linkedin-02"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+̣
+    <!-- Main Content -->
+    <main class="max-w-3xl mx-auto px-4 py-12">
+        <!-- Header -->
+        <header class="mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">How <em>Typing…</em> shows up instantly in
+                WhatsApp?
+            </h1>
+            <div class="flex items-center gap-4 text-sm text-gray-500">
+                <span>System Design</span>
+                <span>•</span>
+                <span>5 min read</span>
+                <span>•</span>
+                <span id="read-count">... reads</span>
+            </div>
+        </header>
+
+        <img src="whatsapp-article-typing.jpeg" alt="WhatsApp Typing Indicator" class="w-full rounded-lg mb-10">
+
+        <!-- Article Content -->
+        <article class="prose prose-lg text-gray-700 leading-relaxed space-y-6">
+            <div class="bg-gray-50 p-6 rounded-lg border border-gray-100 italic">
+                <strong>So the question is:</strong><br>
+                Is the app refreshing every second? Or is there something else happening behind the scenes?<br><br>
+                <strong>Short Answer:</strong> No, the app is not refreshing every second.
+            </div>
+
+            <p>
+                If WhatsApp were <em>refreshing</em> repeatedly to check for updates, it would be using a technique
+                called
+                <em>polling.</em> This method is inefficient for real-time chats because it creates high latency
+                (delays),
+                consumes excessive bandwidth, and drains the device's battery.
+            </p>
+            <p>
+                Instead, something else is happening behind the scenes: WhatsApp uses a persistent, bidirectional
+                connection that allows data to be pushed instantly without the app asking for it.
+            </p>
+            <p>Here is the technical breakdown of how the <em>Typing…</em> indicator works:</p>
+
+            <h2 class="text-xl font-bold text-gray-900 mt-8">1. The Technology: Persistent Connections (XMPP)</h2>
+            <p>
+                WhatsApp does not use standard web requests (REST API) that require constant refreshing. Instead, it
+                utilizes a highly customized version of a protocol called <strong>XMPP (Extensible Messaging and
+                    Presence Protocol)</strong>.
+            </p>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><strong>Persistent Socket:</strong> When you open WhatsApp, your app opens a continuous connection
+                    (an SSL socket) to the WhatsApp servers.</li>
+                <li><strong>Real-Time Push:</strong> Because this connection stays open, the server can <em>push</em>
+                    data
+                    (like a new message or a typing signal) to your phone the millisecond it arrives, rather than your
+                    phone asking, <em>Is there anything new?</em> every few seconds.</li>
+            </ul>
+
+            <h2 class="text-xl font-bold text-gray-900 mt-8">2. How the <em>Typing</em> Signal is Sent</h2>
+            <p>
+                The <em>Typing...</em> status is treated technically as a specific type of invisible message sent over
+                that
+                open connection.
+            </p>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><strong>Trigger:</strong> When you start typing, your WhatsApp client sends a specific command or
+                    <em>typing alert</em> to the server. In standard protocols, this is often a message with a specific
+                    content
+                    type (e.g., <code>application/vnd.oma.imps.typing-alert</code>) containing no actual text content.
+                </li>
+                <li><strong>Routing:</strong> This alert travels immediately through the persistent connection to the
+                    WhatsApp server (which runs on <strong>Ejabberd</strong>, a system built for massive scalability
+                    using the Erlang programming language).</li>
+                <li><strong>Delivery:</strong> The server instantly routes this <em>typing</em> packet to the
+                    recipient's
+                    device. The recipient's app sees the packet and displays the <em>Typing...</em> label.</li>
+            </ul>
+
+            <h2 class="text-xl font-bold text-gray-900 mt-8">3. How it Disappears</h2>
+            <p>
+                The system uses automated logic to ensure the <em>Typing...</em> label doesn't get stuck:
+            </p>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><strong>Timeouts:</strong> If the sender stops typing but doesn't send the message, the client
+                    automatically stops sending the typing alert. If no new signal or message is received after a
+                    specific duration (e.g., 60 seconds), the recipient's app is programmed to remove the typing
+                    indicator.</li>
+                <li><strong>Completion:</strong> Once the actual message is sent and received, the typing indicator is
+                    immediately cleared.</li>
+            </ul>
+
+            <h2 class="text-xl font-bold text-gray-900 mt-8">Summary of Differences</h2>
+
+            <div class="overflow-x-auto mt-6">
+                <table class="min-w-full text-left text-sm whitespace-nowrap">
+                    <thead class="uppercase tracking-wider border-b-2 border-gray-200 bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 font-semibold text-gray-900">Feature</th>
+                            <th scope="col" class="px-6 py-4 font-semibold text-gray-900">Polling (Refreshing)</th>
+                            <th scope="col" class="px-6 py-4 font-semibold text-gray-900">WhatsApp (Persistent
+                                Connection)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <th scope="row" class="px-6 py-4 font-medium text-gray-900">Method</th>
+                            <td class="px-6 py-4">Client asks server: <em>Any news?</em> every second.</td>
+                            <td class="px-6 py-4">Connection stays open; server pushes data immediately.</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <th scope="row" class="px-6 py-4 font-medium text-gray-900">Latency</th>
+                            <td class="px-6 py-4">High (User waits for next refresh).</td>
+                            <td class="px-6 py-4">Instant (Real-time).</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <th scope="row" class="px-6 py-4 font-medium text-gray-900">Battery</th>
+                            <td class="px-6 py-4">Drains battery quickly due to frequent radio usage.</td>
+                            <td class="px-6 py-4">Efficient (Radio stays idle until data is pushed).</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <th scope="row" class="px-6 py-4 font-medium text-gray-900">Protocol</th>
+                            <td class="px-6 py-4">Typically HTTP/REST.</td>
+                            <td class="px-6 py-4">XMPP (customized) over TCP.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </article>
+
+        <footer class="mt-12 text-center text-gray-500 text-sm border-t border-gray-200 pt-8">
+            © 2025 Vineet Raj. All rights reserved.
+        </footer>
+    </main>
+
+    <script>
+        const namespace = 'vineetraj-blog';
+        const key = 'whatsapp-typing-indicator';
+        const countSpan = document.getElementById('read-count');
+
+        async function updateCount() {
+            try {
+                // Always hit to increment and ensure key exists
+                const url = `https://api.countapi.xyz/hit/${namespace}/${key}`;
+
+                const res = await fetch(url);
+                const data = await res.json();
+
+                if (data.value !== undefined) {
+                    countSpan.innerText = `${data.value} reads`;
+                }
+            } catch (error) {
+                console.error('Error fetching read count:', error);
+                countSpan.innerText = 'reads'; // Fallback
+            }
+        }
+
+        updateCount();
+    </script>
+</body>
+
+</html>
