@@ -193,17 +193,17 @@
       { type: 'Socials', title: 'GitHub', url: 'https://www.github.com/vineetrajojha', icon: '<i class="hgi hgi-stroke hgi-github text-xl"></i>' },
       { type: 'Socials', title: 'LinkedIn', url: 'https://www.linkedin.com/in/vineetcres', icon: '<i class="hgi hgi-stroke hgi-linkedin-02 text-xl"></i>' },
 
+      { type: 'Projects', title: 'AskYourData', description: 'AI Voice & Chat Agent', url: 'https://askyourdata.vercel.app', icon: '<span class="w-5 h-5 bg-teal-100 text-teal-600 rounded flex items-center justify-center text-xs font-bold">A</span>' },
+      { type: 'Projects', title: 'Shree KB Group', description: 'Corporate Portfolio', url: 'https://shreekbgroup.com', icon: '<span class="w-5 h-5 bg-indigo-100 text-indigo-600 rounded flex items-center justify-center text-xs font-bold">S</span>' },
+      { type: 'Projects', title: 'Vijay Real Estate', description: 'Real Estate Platform', url: 'https://vijayrealestate.co.in', icon: '<span class="w-5 h-5 bg-blue-100 text-blue-600 rounded flex items-center justify-center text-xs font-bold">V</span>' },
+      { type: 'Projects', title: 'SKB Realtech', description: 'Real Estate Portfolio', url: 'https://skbrealtech.in/', icon: '<span class="w-5 h-5 bg-green-100 text-green-600 rounded flex items-center justify-center text-xs font-bold">S</span>' },
+      { type: 'Projects', title: 'Navaana Store', description: 'Ecommerce Saree Brand', url: 'https://navaanastore.com/', icon: '<span class="w-5 h-5 bg-orange-100 text-orange-600 rounded flex items-center justify-center text-xs font-bold">N</span>' },
+      { type: 'Projects', title: 'Trap Fashion', description: 'Real Estate Website', url: 'https://trapforyou.com/', icon: '<span class="w-5 h-5 bg-pink-100 text-pink-600 rounded flex items-center justify-center text-xs font-bold">T</span>' },
       { type: 'Projects', title: 'theYukt', description: 'Web & App Development Platform', url: 'https://theyukt.com/', icon: '<span class="w-5 h-5 bg-blue-100 text-blue-600 rounded flex items-center justify-center text-xs font-bold">Y</span>' },
       { type: 'Projects', title: 'Gen SkyTech', description: 'Generative Technologies & Cloud', url: 'https://genskytech.com', icon: '<span class="w-5 h-5 bg-purple-100 text-purple-600 rounded flex items-center justify-center text-xs font-bold">G</span>' },
-      { type: 'Projects', title: 'Trap Fashion', description: 'Real Estate Website', url: 'https://trapforyou.com/', icon: '<span class="w-5 h-5 bg-pink-100 text-pink-600 rounded flex items-center justify-center text-xs font-bold">T</span>' },
-      { type: 'Projects', title: 'Navaana Store', description: 'Ecommerce Saree Brand', url: 'https://navaanastore.com/', icon: '<span class="w-5 h-5 bg-orange-100 text-orange-600 rounded flex items-center justify-center text-xs font-bold">N</span>' },
-      { type: 'Projects', title: 'SKB Realtech', description: 'Real Estate Portfolio', url: 'https://skbrealtech.in/', icon: '<span class="w-5 h-5 bg-green-100 text-green-600 rounded flex items-center justify-center text-xs font-bold">S</span>' },
 
-      { type: 'Current Projects', title: 'Project Alpha', description: 'AI Analytics Dashboard', url: '#', icon: '<span class="w-5 h-5 bg-teal-100 text-teal-600 rounded flex items-center justify-center text-xs font-bold">A</span>' },
-      { type: 'Current Projects', title: 'Community Hub', description: 'Developer Community', url: '#', icon: '<span class="w-5 h-5 bg-indigo-100 text-indigo-600 rounded flex items-center justify-center text-xs font-bold">C</span>' },
-
-      { type: 'Blogs', title: 'The Future of AI', description: 'Blog: Tech', url: '#', icon: '<span class="w-5 h-5 bg-gray-100 text-gray-600 rounded flex items-center justify-center text-xs font-bold">B</span>' },
-      { type: 'Blogs', title: 'Building Scalable Systems', description: 'Blog: Engineering', url: '#', icon: '<span class="w-5 h-5 bg-gray-100 text-gray-600 rounded flex items-center justify-center text-xs font-bold">B</span>' }
+      { type: 'Writings', title: 'History of Deep Learning', description: 'Cybernetics to Transformers', url: 'blogs/history-of-deep-learning.html', icon: '<span class="w-5 h-5 bg-gray-100 text-gray-600 rounded flex items-center justify-center text-xs font-bold">W</span>' },
+      { type: 'Writings', title: 'WhatsApp Typing Indicator', description: 'System Design', url: 'blogs/whatsapp-typing-indicator.html', icon: '<span class="w-5 h-5 bg-gray-100 text-gray-600 rounded flex items-center justify-center text-xs font-bold">W</span>' }
     ];
 
     // Component Loading Logic
@@ -326,7 +326,8 @@
       const q = query.toLowerCase();
       filteredData = data.filter(item =>
         item.title.toLowerCase().includes(q) ||
-        (item.description && item.description.toLowerCase().includes(q))
+        (item.description && item.description.toLowerCase().includes(q)) ||
+        item.type.toLowerCase().includes(q)
       );
 
       resultsContainer.innerHTML = '';
@@ -348,8 +349,8 @@
         return acc;
       }, {});
 
-      // Order: General, Socials, Projects
-      const order = ['General', 'Socials', 'Projects'];
+      // Order: General, Socials, Projects, Writings
+      const order = ['General', 'Socials', 'Projects', 'Writings'];
 
       let globalIndex = 0;
 
