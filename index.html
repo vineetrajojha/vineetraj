@@ -66,16 +66,20 @@
 
     <div class="mt-6 text-gray-700 leading-relaxed">
       <p>
-        I’m a web developer and designer. I work with different tools and frameworks like Nextjs, Reactjs, HTML, CSS,
-        JavaScript, Nodesjs, PHP, AWS, PostgreSQL etc.
-        I also create APIs, chatbots, and work with AI and machine learning models.
+        I’m a ML Engineer, building and deploying AI models, intelligent systems, and data-driven solutions. I work
+        extensively with machine learning workflows, model training, inference pipelines, and AI-powered applications.
       </p>
       <p class="mt-2">
-        Right now, I’m building <a href="https://askyourdata.vercel.app/" target="_blank"
-          class="text-gray-700 underline">AskYourData</a>, a chatbot that functions as a text-based agent for
-        high-intent engagement and lead generation. It also integrates an AI voice agent capable of agentic calling
-        workflows and automated lead capture. I’m currently working on the RAG architecture and the embedded
-        vector-database pipeline.
+        Alongside this, I also have a background as a web developer and designer, working with tools and frameworks like
+        Next.js, React.js, HTML, CSS, JavaScript, Node.js, PHP, AWS, and PostgreSQL. I build scalable APIs, chatbots,
+        and full-stack applications that integrate seamlessly with AI and ML systems.
+      </p>
+      <p class="mt-2">
+        Building <a href="https://askyourdata.vercel.app/" target="_blank"
+          class="text-gray-700 underline">AskYourData</a>, a chat- and voice-based AI agent designed for high-intent
+        user engagement and lead generation. It works as a text chatbot and an AI voice calling agent that handles
+        conversations and captures leads through chat and calls. I’m currently working on the RAG architecture and the
+        embedded vector database pipeline that powers its contextual responses.
       </p><br>
       The best way to reach me is a DM on <a href="#" class="text-gray-700 underline">X.</a>
     </div>
@@ -88,7 +92,7 @@
           onclick="toggleViewAll('current-projects-container', this, 3); return false;">View all →</a>
       </div>
       <div id="current-projects-container">
-        
+
       </div>
     </section>
 
@@ -104,20 +108,41 @@
       </div>
     </section>
 
-    <!-- Blogs -->
+    <!-- Writings -->
     <section class="mt-10 mb-12">
       <div class="flex justify-between items-center border-b border-gray-200 pb-2">
-        <h2 class="text-lg font-semibold text-gray-800">Blogs</h2>
+        <h2 class="text-lg font-semibold text-gray-800">Writings</h2>
         <a href="#" class="text-gray-500 hover:text-black text-sm"
           onclick="toggleViewAll('blogs-container', this, 3); return false;">View all →</a>
       </div>
       <div id="blogs-container">
-        
+
       </div>
     </section>
 
-    <footer class="mt-12 text-center text-gray-500 text-sm">
-      © 2025 Vineet Raj. All rights reserved.
+    <footer class="mt-20 border-t border-gray-100 pt-8 pb-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="text-sm text-gray-500">
+          © 2026 Vineet Raj. All rights reserved.
+        </div>
+        <div class="flex items-center space-x-6">
+          <a href="https://twitter.com/vineetcres" target="_blank"
+            class="text-gray-400 hover:text-black transition-colors">
+            <i class="hgi hgi-stroke hgi-twitter text-xl"></i>
+          </a>
+          <a href="https://github.com/vineetrajojha" target="_blank"
+            class="text-gray-400 hover:text-black transition-colors">
+            <i class="hgi hgi-stroke hgi-github text-xl"></i>
+          </a>
+          <a href="https://linkedin.com/in/vineetcres" target="_blank"
+            class="text-gray-400 hover:text-black transition-colors">
+            <i class="hgi hgi-stroke hgi-linkedin-02 text-xl"></i>
+          </a>
+          <a href="mailto:vineetcres@gmail.com" class="text-gray-400 hover:text-black transition-colors">
+            <i class="hgi hgi-stroke hgi-mail-01 text-xl"></i>
+          </a>
+        </div>
+      </div>
     </footer>
   </main>
 
@@ -231,6 +256,11 @@
           btn.innerText = 'View Less ↑';
         }
       }
+      // Re-run counting logic since DOM was updated
+      if (containerId === 'blogs-container') {
+        // Tiny delay to ensure DOM is ready
+        setTimeout(updateBlogListCounts, 0);
+      }
     }
 
     // Helper to map ID to filename
@@ -241,11 +271,37 @@
       return '';
     }
 
+    // Update read counts for blog list
+    function updateBlogListCounts() {
+      const namespace = 'vineetraj-blog';
+      const counters = document.querySelectorAll('.blog-read-count');
+
+      counters.forEach(async (el) => {
+        const key = el.dataset.key;
+        if (!key) return;
+
+        try {
+          // Info only, no increment
+          // Incr API: /read/{key} returns value without incrementing
+          const res = await fetch(`https://incr.easrng.net/read/${namespace}-${key}`);
+          const data = await res.json();
+
+          if (data.count !== undefined) {
+            el.innerText = `${data.count} reads`;
+          }
+        } catch (e) {
+          console.error(`[BlogCounter] Failed to fetch count for ${key}:`, e);
+        }
+      });
+    }
+
     // Load components on start
-    document.addEventListener('DOMContentLoaded', () => {
+    // Load components on start
+    document.addEventListener('DOMContentLoaded', async () => {
       loadComponent('web-projects-container', 'web-projects.html');
       loadComponent('current-projects-container', 'current-projects.html');
-      loadComponent('blogs-container', 'blogs.html');
+      await loadComponent('blogs-container', 'blogs.html');
+      updateBlogListCounts();
     });
 
     let isOpen = false;
