@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,21 +9,27 @@
   <link rel="icon" href="">
   <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"
+    rel="stylesheet">
   <style>
     body {
       font-family: 'Newsreader', serif;
     }
   </style>
 </head>
+
 <body class="bg-white text-gray-800 antialiased">
   <!-- Navbar -->
   <header class="w-full border-b border-gray-200">
     <div class="max-w-3xl mx-auto flex justify-between items-center py-4 px-4">
-      <div class="text-gray-600 text-sm flex items-center space-x-2">
+      <div id="search-trigger"
+        class="text-gray-600 text-sm flex items-center space-x-2 cursor-pointer hover:text-gray-900 transition-colors">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500" viewBox="0 0 20 20" fill="currentColor">
-          <path fill-rule="evenodd" d="M12.9 14.32a8 8 0 111.414-1.414l4.387 4.387a1 1 0 01-1.414 1.414l-4.387-4.387zM8 14a6 6 0 100-12 6 6 0 000 12z" clip-rule="evenodd" />
+          <path fill-rule="evenodd"
+            d="M12.9 14.32a8 8 0 111.414-1.414l4.387 4.387a1 1 0 01-1.414 1.414l-4.387-4.387zM8 14a6 6 0 100-12 6 6 0 000 12z"
+            clip-rule="evenodd" />
         </svg>
         <span>Search</span>
         <kbd class="bg-gray-100 text-gray-600 px-1 rounded border border-gray-200 text-xs">⌘</kbd>
@@ -52,92 +59,60 @@
       <img src="profile.jpg" alt="Profile" class="w-16 h-16 rounded-full">
       <div>
         <h1 class="text-2xl font-semibold">Vineet Raj</h1>
-        <p class="text-gray-500">Founder at <a href="https://askyourdata.vercel.app/" target="_blank" class="text-gray-700 underline">AskYourData</a></p>
+        <p class="text-gray-500">Founder at <a href="https://askyourdata.vercel.app/" target="_blank"
+            class="text-gray-700 underline">AskYourData</a></p>
       </div>
     </div>
 
     <div class="mt-6 text-gray-700 leading-relaxed">
       <p>
-       I’m a web developer and designer. I work with different tools and frameworks like Nextjs, Reactjs, HTML, CSS, JavaScript, Nodesjs, PHP, AWS, PostgreSQL etc.
-I also create APIs, chatbots, and work with AI and machine learning models.
+        I’m a web developer and designer. I work with different tools and frameworks like Nextjs, Reactjs, HTML, CSS,
+        JavaScript, Nodesjs, PHP, AWS, PostgreSQL etc.
+        I also create APIs, chatbots, and work with AI and machine learning models.
       </p>
       <p class="mt-2">
-        Right now, I’m building <a href="https://askyourdata.vercel.app/" target="_blank" class="text-gray-700 underline">AskYourData</a>, a chatbot that turns data into useful insights to help with research and learning. I’m currently working on its pipeline and architecture.
-        The best way to reach me is a DM on <a href="#" class="text-gray-700 underline">X.</a>
-      </p>
+        Right now, I’m building <a href="https://askyourdata.vercel.app/" target="_blank"
+          class="text-gray-700 underline">AskYourData</a>, a chatbot that functions as a text-based agent for
+        high-intent engagement and lead generation. It also integrates an AI voice agent capable of agentic calling
+        workflows and automated lead capture. I’m currently working on the RAG architecture and the embedded
+        vector-database pipeline.
+      </p><br>
+      The best way to reach me is a DM on <a href="#" class="text-gray-700 underline">X.</a>
     </div>
 
     <!-- Projects -->
     <section class="mt-10">
       <div class="flex justify-between items-center border-b border-gray-200 pb-2">
         <h2 class="text-lg font-semibold text-gray-800">Projects</h2>
-        <a href="#" class="text-gray-500 hover:text-black text-sm">View all →</a>
+        <a href="#" class="text-gray-500 hover:text-black text-sm"
+          onclick="toggleViewAll('current-projects-container', this, 3); return false;">View all →</a>
       </div>
-
-      <!-- Project 1 -->
-       <div class="py-6 border-b border-gray-100">
-        <h3 class="font-semibold text-gray-800">theYukt</h3>
-        <p class="text-gray-500 text-sm">January 2025</p>
-        <p class="mt-1 text-gray-700">
-          Built on Typescript and Tailwind CSS, theYukt is a platform that provides multiple services like web and app development, social media management and much more.
-        </p>
-        <div class="mt-2 text-sm text-gray-600 space-x-2">
-          <a href="#" class="underline hover:text-black">Announcement & Details</a> • 
-          <a href="https://theyukt.com/" class="underline hover:text-black" target="_blank">Visit Website</a>
-        </div>
+      <div id="current-projects-container">
+        
       </div>
+    </section>
 
-      <!-- Project 2 -->
-      <div class="py-6">
-        <h3 class="font-semibold text-gray-800">Gen SkyTech</h3>
-        <p class="text-gray-500 text-sm">November 2024</p>
-        <p class="mt-1 text-gray-700">
-          Gen Skytech (Generative Skycloud Technologies) is a pioneering software company dedicated to harnessing the power of generative technologies and cloud solutions.
-        </p>
-        <div class="mt-2 text-sm text-gray-600 space-x-2">
-          <a href="#" class="underline hover:text-black">Announcement & Details</a> • 
-          <a href="https://genskytech.com" class="underline hover:text-black" target="_blank">Visit Website</a>
-        </div>
+    <!-- Web Projects -->
+    <section class="mt-10">
+      <div class="flex justify-between items-center border-b border-gray-200 pb-2">
+        <h2 class="text-lg font-semibold text-gray-800">Web Projects</h2>
+        <a href="#" class="text-gray-500 hover:text-black text-sm"
+          onclick="toggleViewAll('web-projects-container', this, 3); return false;">View all →</a>
       </div>
-
-      <!-- Project 3 -->
-      <div class="py-6 border-b border-gray-100">
-        <h3 class="font-semibold text-gray-800">Trap Fashion</h3>
-        <p class="text-gray-500 text-sm">May 2025</p>
-        <p class="mt-1 text-gray-700">
-          Website for SKB Realtech, a real estate company specializing in residential and commercial properties.
-        </p>
-        <div class="mt-2 text-sm text-gray-600 space-x-2">
-          <a href="#" class="underline hover:text-black">Announcement & Details</a> • 
-          <a href="https://trapforyou.com/" class="underline hover:text-black" target="_blank">Visit Website</a>
-        </div>
+      <div id="web-projects-container">
+        <!-- Loaded dynamically -->
       </div>
+    </section>
 
-      <!-- Project 4 -->
-      <div class="py-6 border-b border-gray-100">
-        <h3 class="font-semibold text-gray-800">Navaana Store</h3>
-        <p class="text-gray-500 text-sm">June 2025</p>
-        <p class="mt-1 text-gray-700">
-          Ecommerce website for Navaana, a brand that offers a wide range of sarees.
-        </p>
-        <div class="mt-2 text-sm text-gray-600 space-x-2">
-          <a href="#" class="underline hover:text-black">Announcement & Details</a> • 
-          <a href="https://navaanastore.com/" class="underline hover:text-black" target="_blank">Visit Website</a>
-        </div>
+    <!-- Blogs -->
+    <section class="mt-10 mb-12">
+      <div class="flex justify-between items-center border-b border-gray-200 pb-2">
+        <h2 class="text-lg font-semibold text-gray-800">Blogs</h2>
+        <a href="#" class="text-gray-500 hover:text-black text-sm"
+          onclick="toggleViewAll('blogs-container', this, 3); return false;">View all →</a>
       </div>
-      
-
-      <!-- Project 5 -->
-      <div class="py-6 border-b border-gray-100">
-        <h3 class="font-semibold text-gray-800">SKB Realtech</h3>
-        <p class="text-gray-500 text-sm">October 2025</p>
-        <p class="mt-1 text-gray-700">
-          Website for SKB Realtech, a real estate company specializing in residential and commercial properties.
-        </p>
-        <div class="mt-2 text-sm text-gray-600 space-x-2">
-          <a href="#" class="underline hover:text-black">Announcement & Details</a> • 
-          <a href="https://skbrealtech.in/" class="underline hover:text-black" target="_blank">Visit Website</a>
-        </div>
+      <div id="blogs-container">
+        
       </div>
     </section>
 
@@ -145,5 +120,293 @@ I also create APIs, chatbots, and work with AI and machine learning models.
       © 2025 Vineet Raj. All rights reserved.
     </footer>
   </main>
+
+  <!-- Search Modal -->
+  <div id="search-modal"
+    class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm hidden z-50 flex items-start justify-center pt-[20vh] transition-opacity duration-200">
+    <div
+      class="bg-white w-full max-w-2xl rounded-xl shadow-2xl overflow-hidden transform transition-all scale-100 mx-4">
+      <!-- Search Input -->
+      <div class="border-b border-gray-100 p-4 flex items-center space-x-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd"
+            d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+            clip-rule="evenodd" />
+        </svg>
+        <input type="text" id="search-input" placeholder="Search projects, socials, or pages..."
+          class="w-full outline-none text-lg text-gray-800 placeholder-gray-400 bg-transparent" autocomplete="off">
+        <button id="close-search"
+          class="text-gray-400 hover:text-gray-600 text-sm bg-gray-100 px-2 py-1 rounded">ESC</button>
+      </div>
+
+      <!-- Results -->
+      <div id="search-results" class="max-h-[60vh] overflow-y-auto p-2">
+        <!-- Content injected by JS -->
+      </div>
+
+      <!-- Footer -->
+      <div class="bg-gray-50 px-4 py-3 text-xs text-gray-500 border-t border-gray-100 flex justify-between">
+        <span>Select <kbd class="font-sans bg-white border border-gray-200 rounded px-1">↵</kbd></span>
+        <span>Navigate <kbd class="font-sans bg-white border border-gray-200 rounded px-1">↑</kbd> <kbd
+            class="font-sans bg-white border border-gray-200 rounded px-1">↓</kbd></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const searchModal = document.getElementById('search-modal');
+    const searchInput = document.getElementById('search-input');
+    const searchTrigger = document.getElementById('search-trigger');
+    const closeSearchBtn = document.getElementById('close-search');
+    const resultsContainer = document.getElementById('search-results');
+
+    // Data
+    const data = [
+      { type: 'General', title: 'Home', url: '/', icon: '<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>' },
+
+      { type: 'Socials', title: 'Twitter / X', url: 'https://www.twitter.com/vineetcres', icon: '<i class="hgi hgi-stroke hgi-twitter text-xl"></i>' },
+      { type: 'Socials', title: 'GitHub', url: 'https://www.github.com/vineetrajojha', icon: '<i class="hgi hgi-stroke hgi-github text-xl"></i>' },
+      { type: 'Socials', title: 'LinkedIn', url: 'https://www.linkedin.com/in/vineetcres', icon: '<i class="hgi hgi-stroke hgi-linkedin-02 text-xl"></i>' },
+
+      { type: 'Projects', title: 'theYukt', description: 'Web & App Development Platform', url: 'https://theyukt.com/', icon: '<span class="w-5 h-5 bg-blue-100 text-blue-600 rounded flex items-center justify-center text-xs font-bold">Y</span>' },
+      { type: 'Projects', title: 'Gen SkyTech', description: 'Generative Technologies & Cloud', url: 'https://genskytech.com', icon: '<span class="w-5 h-5 bg-purple-100 text-purple-600 rounded flex items-center justify-center text-xs font-bold">G</span>' },
+      { type: 'Projects', title: 'Trap Fashion', description: 'Real Estate Website', url: 'https://trapforyou.com/', icon: '<span class="w-5 h-5 bg-pink-100 text-pink-600 rounded flex items-center justify-center text-xs font-bold">T</span>' },
+      { type: 'Projects', title: 'Navaana Store', description: 'Ecommerce Saree Brand', url: 'https://navaanastore.com/', icon: '<span class="w-5 h-5 bg-orange-100 text-orange-600 rounded flex items-center justify-center text-xs font-bold">N</span>' },
+      { type: 'Projects', title: 'SKB Realtech', description: 'Real Estate Portfolio', url: 'https://skbrealtech.in/', icon: '<span class="w-5 h-5 bg-green-100 text-green-600 rounded flex items-center justify-center text-xs font-bold">S</span>' },
+
+      { type: 'Current Projects', title: 'Project Alpha', description: 'AI Analytics Dashboard', url: '#', icon: '<span class="w-5 h-5 bg-teal-100 text-teal-600 rounded flex items-center justify-center text-xs font-bold">A</span>' },
+      { type: 'Current Projects', title: 'Community Hub', description: 'Developer Community', url: '#', icon: '<span class="w-5 h-5 bg-indigo-100 text-indigo-600 rounded flex items-center justify-center text-xs font-bold">C</span>' },
+
+      { type: 'Blogs', title: 'The Future of AI', description: 'Blog: Tech', url: '#', icon: '<span class="w-5 h-5 bg-gray-100 text-gray-600 rounded flex items-center justify-center text-xs font-bold">B</span>' },
+      { type: 'Blogs', title: 'Building Scalable Systems', description: 'Blog: Engineering', url: '#', icon: '<span class="w-5 h-5 bg-gray-100 text-gray-600 rounded flex items-center justify-center text-xs font-bold">B</span>' }
+    ];
+
+    // Component Loading Logic
+    async function loadComponent(id, file, limit = 3) {
+      try {
+        const response = await fetch(`components/${file}`);
+        let text = await response.text();
+
+        // Parse the HTML to count items
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(text, 'text/html');
+        // Assuming direct children of the components are the items
+        let items = Array.from(doc.body.children).filter(el => el.tagName === 'DIV'); // Adjust selector as needed based on structure
+
+        // If the component text wasn't wrapped in a single parent body by parser, items might be incomplete
+        // Since we pasted raw div items, doc.body should contain them.
+
+        const container = document.getElementById(id);
+        container.innerHTML = ''; // Clear
+
+        // Initial load: show only limit
+        items.slice(0, limit).forEach(item => {
+          container.appendChild(item);
+        });
+
+        // Store full list for "View All"
+        container.dataset.allItems = text; // Storing raw HTML string for simplicity or keep parsed items in memory
+
+      } catch (e) {
+        console.error(`Failed to load ${file}`, e);
+      }
+    }
+
+    function toggleViewAll(containerId, btn, limit = 3) {
+      const container = document.getElementById(containerId);
+      const isExpanded = btn.innerText.includes('Less');
+
+      if (isExpanded) {
+        // Collapse
+        loadComponent(containerId, getFileName(containerId), limit); // Reload limited
+        btn.innerText = 'View all →';
+      } else {
+        // Expand
+        // For simplicity, re-fetch or use stored. Since we stored raw in dataset, let's just properly re-inject all.
+        // Better: let loadComponent handle logic. But since we need to "toggle", let's make loadComponent versatile or just manipulate DOM.
+
+        // Simpler approach: Re-inject the stored full HTML
+        if (container.dataset.allItems) {
+          container.innerHTML = container.dataset.allItems;
+          btn.innerText = 'View Less ↑';
+        }
+      }
+    }
+
+    // Helper to map ID to filename
+    function getFileName(id) {
+      if (id === 'web-projects-container') return 'web-projects.html';
+      if (id === 'current-projects-container') return 'current-projects.html';
+      if (id === 'blogs-container') return 'blogs.html';
+      return '';
+    }
+
+    // Load components on start
+    document.addEventListener('DOMContentLoaded', () => {
+      loadComponent('web-projects-container', 'web-projects.html');
+      loadComponent('current-projects-container', 'current-projects.html');
+      loadComponent('blogs-container', 'blogs.html');
+    });
+
+    let isOpen = false;
+    let selectedIndex = 0;
+    let filteredData = [];
+
+    function toggleSearch(show) {
+      isOpen = show !== undefined ? show : !isOpen;
+      if (isOpen) {
+        searchModal.classList.remove('hidden');
+        searchInput.value = '';
+        searchInput.focus();
+        renderResults('');
+        document.body.style.overflow = 'hidden';
+      } else {
+        searchModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function renderResults(query) {
+      const q = query.toLowerCase();
+      filteredData = data.filter(item =>
+        item.title.toLowerCase().includes(q) ||
+        (item.description && item.description.toLowerCase().includes(q))
+      );
+
+      resultsContainer.innerHTML = '';
+      selectedIndex = 0;
+
+      if (filteredData.length === 0) {
+        resultsContainer.innerHTML = `
+          <div class="p-8 text-center text-gray-500">
+            <p>No results found for "${query}"</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Group by type
+      const grouped = filteredData.reduce((acc, item) => {
+        if (!acc[item.type]) acc[item.type] = [];
+        acc[item.type].push(item);
+        return acc;
+      }, {});
+
+      // Order: General, Socials, Projects
+      const order = ['General', 'Socials', 'Projects'];
+
+      let globalIndex = 0;
+
+      order.forEach(type => {
+        if (grouped[type]) {
+          const groupTitle = document.createElement('div');
+          groupTitle.className = 'px-3 py-2 text-xs font-semibold text-gray-400 uppercase tracking-wider';
+          groupTitle.textContent = type;
+          resultsContainer.appendChild(groupTitle);
+
+          grouped[type].forEach(item => {
+            const el = document.createElement('a');
+            el.href = item.url;
+            if (item.url.startsWith('http')) el.target = '_blank';
+            el.className = `flex items-center space-x-3 px-3 py-3 rounded-lg cursor-pointer group transition-colors ${globalIndex === 0 ? 'bg-gray-100' : 'hover:bg-gray-50'}`;
+            el.dataset.index = globalIndex;
+
+            el.innerHTML = `
+              <div class="text-gray-500 group-hover:text-gray-700">${item.icon}</div>
+              <div class="flex-1">
+                <div class="text-sm font-medium text-gray-800">${item.title}</div>
+                ${item.description ? `<div class="text-xs text-gray-500">${item.description}</div>` : ''}
+              </div>
+              <div class="hidden group-hover:block text-gray-400">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                </svg>
+              </div>
+            `;
+
+            // Click handling
+            el.addEventListener('click', () => toggleSearch(false));
+
+            // Mouse enter to update selection
+            el.addEventListener('mouseenter', () => {
+              updateSelection(parseInt(el.dataset.index));
+            });
+
+            resultsContainer.appendChild(el);
+            globalIndex++;
+          });
+        }
+      });
+    }
+
+    function updateSelection(index) {
+      const items = resultsContainer.querySelectorAll('a');
+      if (items.length === 0) return;
+
+      // Wrap around
+      if (index < 0) index = items.length - 1;
+      if (index >= items.length) index = 0;
+
+      selectedIndex = index;
+
+      items.forEach(item => {
+        const idx = parseInt(item.dataset.index);
+        if (idx === selectedIndex) {
+          item.classList.add('bg-gray-100');
+          item.classList.remove('hover:bg-gray-50');
+          item.scrollIntoView({ block: 'nearest' });
+        } else {
+          item.classList.remove('bg-gray-100');
+          item.classList.add('hover:bg-gray-50');
+        }
+      });
+    }
+
+    // Event Listeners
+    document.addEventListener('keydown', (e) => {
+      // Open
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        toggleSearch();
+      }
+
+      if (!isOpen) return;
+
+      // Close
+      if (e.key === 'Escape') {
+        toggleSearch(false);
+      }
+
+      // Navigation
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        updateSelection(selectedIndex + 1);
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        updateSelection(selectedIndex - 1);
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const items = resultsContainer.querySelectorAll('a');
+        if (items[selectedIndex]) {
+          items[selectedIndex].click();
+        }
+      }
+    });
+
+    searchTrigger.addEventListener('click', () => toggleSearch(true));
+    closeSearchBtn.addEventListener('click', () => toggleSearch(false));
+
+    // Close on backdrop click
+    searchModal.addEventListener('click', (e) => {
+      if (e.target === searchModal) toggleSearch(false);
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      renderResults(e.target.value);
+    });
+  </script>
 </body>
+
 </html>
